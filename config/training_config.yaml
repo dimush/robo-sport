@@ -1,0 +1,58 @@
+# Training hyperparameters
+
+common:
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  batch_size: 64
+  n_epochs: 10
+  n_steps: 2048
+  device: auto  # auto, cpu, cuda
+
+phases:
+  stand:
+    total_timesteps: 500000
+    episode_max_steps: 1000
+    success_threshold: 800  # avg reward to pass to next phase
+    reward:
+      alive_bonus: 1.0
+      upright_bonus_scale: 0.5
+      fall_penalty: -10.0
+      energy_penalty_scale: 0.005
+
+  walk:
+    total_timesteps: 1000000
+    episode_max_steps: 2000
+    success_threshold: 1500
+    reward:
+      velocity_scale: 1.0
+      upright_bonus_scale: 0.3
+      fall_penalty: -10.0
+      energy_penalty_scale: 0.01
+
+  fight:
+    total_timesteps: 5000000
+    episode_max_steps: 3000
+    reward:
+      punch_landed: 10.0
+      punch_received: -5.0
+      knockout_bonus: 100.0
+      knocked_out_penalty: -100.0
+      alive_bonus: 0.1
+      approach_scale: 0.01
+      energy_penalty_scale: 0.005
+
+self_play:
+  pool_size: 20
+  save_interval: 50000  # steps between adding policy to pool
+  recent_bias: 0.8  # probability of picking from last 5 opponents
+  num_recent: 5
+
+checkpoints:
+  save_dir: models
+  save_freq: 100000
+  tensorboard_log: tensorboard_logs

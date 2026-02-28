@@ -1,0 +1,81 @@
+# Robot body configuration
+# All lengths in meters, masses in kg, angles in degrees
+
+segments:
+  head:
+    shape: circle
+    radius: 0.15
+    density: 2.0
+    color: [200, 200, 220]
+
+  torso:
+    shape: box
+    width: 0.30
+    height: 0.60
+    density: 5.0
+    color: [160, 160, 180]
+
+  upper_arm:
+    shape: box
+    width: 0.10
+    height: 0.30
+    density: 2.0
+    color: [140, 140, 160]
+
+  forearm:
+    shape: box
+    width: 0.08
+    height: 0.25
+    density: 1.5
+    color: [120, 120, 140]
+    is_fist: true  # collision = punch
+
+  thigh:
+    shape: box
+    width: 0.12
+    height: 0.35
+    density: 3.0
+    color: [140, 140, 160]
+
+  shin:
+    shape: box
+    width: 0.10
+    height: 0.35
+    density: 2.0
+    color: [120, 120, 140]
+
+joints:
+  neck:
+    lower_angle: -30
+    upper_angle: 30
+    max_torque: 50.0
+
+  shoulder:
+    lower_angle: -120
+    upper_angle: 120
+    max_torque: 80.0
+
+  elbow:
+    lower_angle: 0
+    upper_angle: 150
+    max_torque: 60.0
+
+  hip:
+    lower_angle: -90
+    upper_angle: 90
+    max_torque: 120.0
+
+  knee:
+    lower_angle: 0
+    upper_angle: 150
+    max_torque: 100.0
+
+# Health points
+hp: 100
+
+# Punch damage (base, scaled by velocity)
+punch_base_damage: 5.0
+punch_velocity_scale: 2.0
+
+# Motor speed scale: action [-1, 1] -> motor_speed * this value
+motor_speed_scale: 10.0

@@ -1,0 +1,30 @@
+# Arena and physics configuration
+
+arena:
+  width: 10.0        # meters
+  height: 8.0        # meters (visible area)
+  floor_y: 0.0       # floor surface Y position
+  wall_thickness: 0.5
+
+physics:
+  gravity: [0.0, -9.81]
+  time_step: 0.01667  # 1/60 second
+  velocity_iterations: 8
+  position_iterations: 3
+  friction: 0.6
+  restitution: 0.1    # bounciness
+
+spawn:
+  robot1_x: 3.0       # X position for robot 1
+  robot2_x: 7.0       # X position for robot 2
+  robot_y: 2.0        # spawn height above floor
+
+display:
+  width: 1280
+  height: 720
+  fps: 60
+  pixels_per_meter: 80
+  background_color: [30, 30, 40]
+  floor_color: [80, 80, 100]
+  robot1_tint: [220, 60, 60]    # red team
+  robot2_tint: [60, 100, 220]   # blue team
