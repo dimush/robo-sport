@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import math
 from pathlib import Path
 from typing import Any
@@ -12,6 +13,10 @@ import yaml
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 _CONFIG_DIR = _PROJECT_ROOT / "config"
 
+# Module-level cache to avoid re-reading YAML after Box2D SWIG may
+# corrupt SafeLoader internals.
+_cache: dict[str, dict[str, Any]] = {}
+
 
 def load_yaml(name: str) -> dict[str, Any]:
     """Load a YAML config file from the config/ directory.
@@ -20,13 +25,17 @@ def load_yaml(name: str) -> dict[str, Any]:
         name: Filename (with or without .yaml extension).
 
     Returns:
-        Parsed dictionary.
+        Parsed dictionary (deep copy from cache).
     """
     if not name.endswith(".yaml"):
         name += ".yaml"
-    path = _CONFIG_DIR / name
-    with open(path, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+
+    if name not in _cache:
+        path = _CONFIG_DIR / name
+        with open(path, "r", encoding="utf-8") as f:
+            _cache[name] = yaml.safe_load(f)
+
+    return copy.deepcopy(_cache[name])
 
 
 def load_robot_config() -> dict[str, Any]:

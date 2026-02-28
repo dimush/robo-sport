@@ -16,12 +16,15 @@ from robo_sport.physics.robot_body import RobotBody, NUM_JOINTS, JOINT_NAMES
 
 @pytest.fixture
 def world():
-    return b2World(gravity=(0, -9.81))
+    w = b2World(gravity=(0, -9.81))
+    yield w
 
 
 @pytest.fixture
 def robot(world):
-    return RobotBody(world=world, x=5.0, y=3.0, robot_id=0)
+    r = RobotBody(world=world, x=5.0, y=3.0, robot_id=0)
+    yield r
+    r.destroy()
 
 
 class TestRobotBody:
@@ -66,13 +69,16 @@ class TestRobotBody:
         # No ground contacts set
         assert not robot.is_fallen()
 
-    def test_destroy(self, robot, world):
-        robot.destroy()
-        assert len(robot.bodies) == 0
-        assert len(robot.joints) == 0
+    def test_destroy(self, world):
+        r = RobotBody(world=world, x=5.0, y=3.0, robot_id=0)
+        r.destroy()
+        assert len(r.bodies) == 0
+        assert len(r.joints) == 0
 
     def test_two_robots_same_world(self, world):
         r1 = RobotBody(world=world, x=3.0, y=3.0, robot_id=0)
         r2 = RobotBody(world=world, x=7.0, y=3.0, robot_id=1)
         assert r1.robot_id != r2.robot_id
         assert len(r1.bodies) == len(r2.bodies) == 10
+        r1.destroy()
+        r2.destroy()

@@ -43,6 +43,8 @@ class FightEnv(gym.Env):
         self.render_mode = render_mode
         self.opponent_fn = opponent_fn or self._random_opponent
 
+        self._orig_arena_config = arena_config
+        self._orig_training_config = training_config
         self.arena_cfg = arena_config or load_arena_config()
         self.train_cfg = training_config or load_training_config()
         self.phase_cfg = self.train_cfg["phases"]["fight"]
@@ -69,6 +71,10 @@ class FightEnv(gym.Env):
         self, *, seed: int | None = None, options: dict | None = None
     ) -> tuple[np.ndarray, dict]:
         super().reset(seed=seed)
+
+        # Reload configs to guard against Box2D SWIG memory corruption
+        self.arena_cfg = self._orig_arena_config or load_arena_config()
+        self.train_cfg = self._orig_training_config or load_training_config()
 
         if self.arena is not None:
             self.arena.destroy()

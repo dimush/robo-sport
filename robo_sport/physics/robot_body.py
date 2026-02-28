@@ -20,6 +20,7 @@ from typing import Any
 import numpy as np
 from Box2D import (
     b2CircleShape,
+    b2Filter,
     b2FixtureDef,
     b2PolygonShape,
     b2RevoluteJointDef,
@@ -86,7 +87,7 @@ class RobotBody:
                 density=density,
                 friction=0.6,
                 restitution=0.05,
-                filter=b2FixtureDef.filter.__class__(
+                filter=b2Filter(
                     categoryBits=category_bits,
                     maskBits=mask_bits,
                 ),
@@ -366,17 +367,10 @@ class RobotBody:
     # ── Cleanup ───────────────────────────────────────────────────
 
     def destroy(self) -> None:
-        """Remove all bodies and joints from the world."""
-        for name in list(self.joints.keys()):
-            try:
-                self.world.DestroyJoint(self.joints[name])
-            except Exception:
-                pass
+        """Release all references.  The b2World destructor handles
+        body/joint cleanup in C++ when the world is garbage-collected.
+        Explicit DestroyJoint/DestroyBody can trigger SWIG heap corruption
+        on Windows, so we avoid them.
+        """
         self.joints.clear()
-
-        for body in self.bodies:
-            try:
-                self.world.DestroyBody(body)
-            except Exception:
-                pass
         self.bodies.clear()

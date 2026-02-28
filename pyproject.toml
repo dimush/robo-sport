@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=68.0", "wheel"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "robo-sport"
@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
-    "box2d-py>=2.3.8",
+    "box2d>=2.3.10",
     "pygame>=2.5.0",
     "gymnasium>=0.29.0",
     "stable-baselines3[extra]>=2.1.0",
@@ -27,3 +27,10 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["robo_sport*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

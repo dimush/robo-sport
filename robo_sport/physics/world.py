@@ -130,14 +130,22 @@ class Arena:
     # ── Reset ─────────────────────────────────────────────────────
 
     def destroy_robots(self) -> None:
-        """Remove all robots from the world."""
-        for robot in [self.robot1, self.robot2]:
-            if robot is not None:
-                robot.destroy()
+        """Remove robot references from the arena."""
+        if self.robot1 is not None:
+            self.robot1.destroy()
+        if self.robot2 is not None:
+            self.robot2.destroy()
         self.robot1 = None
         self.robot2 = None
         self.contact_listener.robots.clear()
 
     def destroy(self) -> None:
-        """Full cleanup."""
+        """Full cleanup — release robot and world references.
+
+        We intentionally avoid calling DestroyBody/DestroyJoint individually
+        because Box2D's SWIG bindings on Windows can trigger heap corruption.
+        The C++ b2World destructor handles all cleanup when the world object
+        is garbage-collected.
+        """
         self.destroy_robots()
+        self.world = None

@@ -1,4 +1,4 @@
-box2d-py>=2.3.8
+box2d>=2.3.10
 pygame>=2.5.0
 gymnasium>=0.29.0
 stable-baselines3[extra]>=2.1.0
